@@ -21,7 +21,7 @@ export const experiences = [
     type: 'Freelance',
     isCurrent: false,
     company: 'Freelance (Jasa Pembuatan Aplikasi)',
-    position: 'Full Stack Web Developer',
+    position: 'Full Stack Developer',
     period: 'September 2023 – Sekarang',
     logo: 'assets/images/logo-title.png',
     summary:
