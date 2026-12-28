@@ -205,13 +205,13 @@ export default function FloatingAssistant() {
   };
 
   return (
-    <div className="fixed bottom-28 md:bottom-8 right-4 sm:right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-28 md:bottom-8 right-4 sm:right-6 z-50 flex flex-col items-end pointer-events-none">
       {/* GLASSY POPOVER PANEL (Compact di Mobile, Full di Desktop) */}
       <div
         className={`w-[calc(100vw-2rem)] max-w-[360px] sm:max-w-none sm:w-96 h-[355px] max-h-[56dvh] sm:h-[470px] sm:max-h-none rounded-2xl sm:rounded-3xl border border-white/60 bg-white/90 backdrop-blur-xl shadow-[0_20px_50px_rgba(15,23,42,0.18)] overflow-hidden flex flex-col mb-3 sm:mb-4 origin-bottom-right transition-all duration-300 ease-out ${
           isOpen
-            ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 scale-90 translate-y-4 pointer-events-none'
+            ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto visible'
+            : 'opacity-0 scale-90 translate-y-4 pointer-events-none invisible'
         }`}
       >
         {/* Header Gradient */}
@@ -513,7 +513,7 @@ export default function FloatingAssistant() {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? 'Tutup asisten' : 'Buka asisten'}
-        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xl shadow-blue-600/30 hover:bg-blue-700 hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer ${
+        className={`pointer-events-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xl shadow-blue-600/30 hover:bg-blue-700 hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer ${
           !isOpen ? 'animate-custom-pulse' : ''
         }`}
       >
