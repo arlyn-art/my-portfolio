@@ -21,18 +21,20 @@ const siteUrl = "https://arlynarta.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Arlyn Arta Pradipa | Full Stack Developer",
+    default: "Arlyn Arta Pradipa | Full Stack Developer Jakarta",
     template: "%s | Arlyn Arta Pradipa",
   },
   description:
-    "Portfolio resmi Arlyn Arta Pradipa, Full Stack Developer berbasis di Jakarta yang berpengalaman membangun aplikasi web modern menggunakan Laravel, Next.js, React, dan Tailwind CSS.",
+    "Full Stack Developer Jakarta berpengalaman 4+ tahun (Laravel, Next.js, React, Flutter). Terbuka untuk proyek freelance, pembuatan website & full-time.",
   keywords: [
     "Arlyn Arta Pradipa",
     "Full Stack Developer",
-    "Web Developer Jakarta",
-    "Laravel Developer",
+    "Full Stack Developer Jakarta",
+    "Web Programmer Indonesia",
+    "Jasa Pembuatan Website Laravel",
     "Next.js Developer",
     "React Developer",
+    "Mobile Developer Flutter",
     "Portfolio Programmer",
   ],
   authors: [{ name: "Arlyn Arta Pradipa", url: siteUrl }],
@@ -45,23 +47,23 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: siteUrl,
     siteName: "Arlyn Arta Pradipa Portfolio",
-    title: "Arlyn Arta Pradipa | Full Stack Developer",
+    title: "Arlyn Arta Pradipa | Full Stack Developer Jakarta",
     description:
-      "Lihat karya, proyek web, dan keahlian pengembangan aplikasi Full Stack oleh Arlyn Arta Pradipa.",
+      "Full Stack Developer berbasis di Jakarta. Lihat karya, live demo interaktif, proyek web Laravel & Next.js, serta cetak biru sistem.",
     images: [
       {
         url: "/assets/images/og-image.jpg?v=2",
         width: 1200,
         height: 630,
-        alt: "Arlyn Arta Pradipa - Full Stack Developer",
+        alt: "Arlyn Arta Pradipa - Full Stack Developer Jakarta",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arlyn Arta Pradipa | Full Stack Developer",
+    title: "Arlyn Arta Pradipa | Full Stack Developer Jakarta",
     description:
-      "Portfolio resmi Arlyn Arta Pradipa, Full Stack Developer (Laravel, Next.js, React).",
+      "Portfolio resmi Arlyn Arta Pradipa, Full Stack Developer (Laravel, Next.js, React, Flutter).",
     images: ["/assets/images/og-image.jpg?v=2"],
   },
   robots: {
@@ -82,6 +84,53 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: "Arlyn Arta Pradipa | Full Stack Developer Jakarta",
+      mainEntity: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Arlyn Arta Pradipa",
+      alternateName: ["Arlyn Arta", "Arta"],
+      jobTitle: "Full Stack Software Developer",
+      url: siteUrl,
+      image: `${siteUrl}/assets/images/foto-profile.jpg`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Jakarta Selatan",
+        addressRegion: "DKI Jakarta",
+        addressCountry: "ID",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/arlyn-arta-pradipa-6b8102152/",
+        "https://github.com/arlyn-art",
+        // Tambahkan URL profil Projects.co.id kamu di sini jika ada
+      ],
+      knowsAbout: [
+        "Laravel",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Vue.js",
+        "Tailwind CSS",
+        "Flutter",
+        "RESTful API",
+        "MySQL",
+        "Full Stack Web Development",
+      ],
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -94,10 +143,16 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className="font-sans bg-slate-950 text-white flex flex-col min-h-screen antialiased">
         <FloatingAssistant />
-        <Suspense fallback={<div className="h-20 bg-white border-b border-slate-200" />}>
+        <Suspense
+          fallback={<div className="h-20 bg-white border-b border-slate-200" />}
+        >
           <Navbar />
         </Suspense>
         <main className="grow pt-20">{children}</main>
