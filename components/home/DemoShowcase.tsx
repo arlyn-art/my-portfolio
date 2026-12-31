@@ -11,6 +11,8 @@ import {
   Download,
   GripHorizontal,
   RotateCcw,
+  ChevronUp,
+  ChevronDown,
 } from 'lucide-react';
 
 interface DemoItem {
@@ -20,7 +22,7 @@ interface DemoItem {
   type: 'web' | 'mobile';
   description: string;
   image: string;
-  liveEmbedUrl?: string; // URL untuk iframe interaktif (khusus web)
+  liveEmbedUrl?: string;
   tags: string[];
   actionUrl: string;
   actionLabel: string;
@@ -42,6 +44,20 @@ const DEMO_ITEMS: DemoItem[] = [
     actionLabel: 'Open Fullscreen',
     metaInfo: 'arlynarta-dashboard.vercel.app',
   },
+  {
+    id: 'demo-2',
+    title: 'Arta Store',
+    subtitle: 'Minimalist E-Commerce Demo (In Development)',
+    type: 'web',
+    description:
+      'Konsep storefront e-commerce modern dengan tema monokrom editorial, komponen layout modular, dan interaksi tampilan produk. Saat ini masih dalam tahap pengembangan.',
+    image: 'assets/images/demos/dashboard.jpg', // Ganti nanti dengan screenshot arta-store jika sudah siap
+    liveEmbedUrl: 'https://arta-store.vercel.app/',
+    tags: ['Next.js', 'Tailwind CSS', 'TypeScript', 'Framer Motion'],
+    actionUrl: 'https://arta-store.vercel.app/',
+    actionLabel: 'Preview (In Dev)',
+    metaInfo: 'arta-store.vercel.app • In Development',
+  },
 ];
 
 export default function DemoShowcase() {
@@ -52,7 +68,6 @@ export default function DemoShowcase() {
 
   const startYRef = useRef<number | null>(null);
   const hasDraggedRef = useRef(false);
-  const lastWheelTimeRef = useRef<number>(0);
 
   const total = DEMO_ITEMS.length;
   const activeDemo = DEMO_ITEMS[activeIndex];
@@ -75,10 +90,9 @@ export default function DemoShowcase() {
     return diff;
   };
 
-  // Pointer Events: mendukung Touch Swipe (HP) & Mouse Drag (Desktop) lewat handle bar / bingkai
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (total <= 1) return;
-    if ((e.target as HTMLElement).closest('a, button, iframe')) return;
+    if ((e.target as HTMLElement).closest('a, button, iframe, [data-inactive-card="true"]')) return;
     startYRef.current = e.clientY;
     hasDraggedRef.current = false;
     setIsDragging(true);
@@ -112,21 +126,11 @@ export default function DemoShowcase() {
     startYRef.current = null;
   };
 
-  // Support scroll wheel di luar iframe
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (total <= 1) return;
-    const now = Date.now();
-    if (now - lastWheelTimeRef.current < 450) return;
-    if (Math.abs(e.deltaY) > 15) {
-      lastWheelTimeRef.current = now;
-      if (e.deltaY > 0) handleNext();
-      else handlePrev();
-    }
-  };
-
   const whatsappRequestUrl = `https://wa.me/6285156505620?text=${encodeURIComponent(
     `Halo Arlyn, saya habis coba Sandbox Demo (${activeDemo.title}) di portofolio dan tertarik untuk diskusi / request demo kustom.`
   )}`;
+
+  const formatNum = (n: number) => String(n).padStart(2, '0');
 
   return (
     <section
@@ -151,10 +155,10 @@ export default function DemoShowcase() {
         </div>
 
         {/* Main Vertical Stack Showcase */}
-        <div className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-10 lg:p-12">
+        <div className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-10 lg:p-12 overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
-            {/* KOLOM KIRI (5 Kolom - Lebar proporsional seperti semula) */}
+            {/* KOLOM KIRI (5 Kolom) */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div
                 key={activeDemo.id}
@@ -173,9 +177,6 @@ export default function DemoShowcase() {
                         <span>Interactive Sandbox</span>
                       </>
                     )}
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">
-                    0{activeIndex + 1} / 0{total}
                   </span>
                 </div>
 
@@ -203,43 +204,75 @@ export default function DemoShowcase() {
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-3">
-                <a
-                  href={activeDemo.actionUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/20 transition"
-                >
-                  {activeDemo.type === 'mobile' ? (
-                    <Download className="w-4 h-4" />
-                  ) : (
-                    <ExternalLink className="w-4 h-4" />
-                  )}
-                  <span>{activeDemo.actionLabel}</span>
-                </a>
+              <div className="mt-8 pt-6 border-t border-slate-200/80">
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={activeDemo.actionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/20 transition"
+                  >
+                    {activeDemo.type === 'mobile' ? (
+                      <Download className="w-4 h-4" />
+                    ) : (
+                      <ExternalLink className="w-4 h-4" />
+                    )}
+                    <span>{activeDemo.actionLabel}</span>
+                  </a>
 
-                <a
-                  href={whatsappRequestUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition"
-                >
-                  <MessageSquarePlus className="w-4 h-4 text-blue-600" />
-                  <span>Request Custom Demo</span>
-                </a>
+                  <a
+                    href={whatsappRequestUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition"
+                  >
+                    <MessageSquarePlus className="w-4 h-4 text-blue-600" />
+                    <span>Request Custom Demo</span>
+                  </a>
+                </div>
+
+                {/* Indikator Angka + Tombol Arrow Atas/Bawah */}
+                {total > 1 && (
+                  <div className="mt-5 flex items-center gap-3">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        aria-label="Demo sebelumnya"
+                        className="p-1 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition cursor-pointer"
+                      >
+                        <ChevronUp className="w-4 h-4" />
+                      </button>
+                      <span className="px-2 text-xs font-mono font-bold text-slate-700 tabular-nums select-none">
+                        {formatNum(activeIndex + 1)}{' '}
+                        <span className="text-slate-400 font-normal">/ {formatNum(total)}</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label="Demo berikutnya"
+                        className="p-1 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition cursor-pointer"
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <span className="text-xs text-slate-400 hidden sm:inline">
+                      atau klik kartu blur / geser atas-bawah
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* KOLOM KANAN (7 Kolom - Lebar sama, Tinggi diperbesar + Live Iframe) */}
+            {/* KOLOM KANAN (7 Kolom) - Tanpa scroll wheel */}
             <div
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUpOrCancel}
               onPointerCancel={handlePointerUpOrCancel}
-              onWheel={handleWheel}
-              className={`lg:col-span-7 relative flex items-center justify-center select-none ${
+              className={`lg:col-span-7 relative flex items-center justify-center select-none py-6 ${
                 total > 1
-                  ? 'h-[480px] sm:h-[540px] lg:h-[580px] touch-none'
+                  ? 'h-[500px] sm:h-[560px] lg:h-[600px] touch-none'
                   : 'h-[420px] sm:h-[470px] lg:h-[510px]'
               }`}
             >
@@ -253,7 +286,7 @@ export default function DemoShowcase() {
                 let basePercentY = 0;
                 let scale = 0.75;
                 let opacity = 0;
-                let blurClass = 'blur-[2px]';
+                let blurClass = 'blur-[4px]';
                 let zIndex = 0;
 
                 if (isActive) {
@@ -263,16 +296,16 @@ export default function DemoShowcase() {
                   blurClass = 'blur-0';
                   zIndex = 20;
                 } else if (isPrev) {
-                  basePercentY = -50;
-                  scale = 0.85;
-                  opacity = 0.45;
-                  blurClass = 'blur-[1.5px]';
+                  basePercentY = -20;
+                  scale = 0.88;
+                  opacity = 0.55;
+                  blurClass = 'blur-[4px]';
                   zIndex = 10;
                 } else if (isNext) {
-                  basePercentY = 50;
-                  scale = 0.85;
-                  opacity = 0.45;
-                  blurClass = 'blur-[1.5px]';
+                  basePercentY = 20;
+                  scale = 0.88;
+                  opacity = 0.55;
+                  blurClass = 'blur-[4px]';
                   zIndex = 10;
                 }
 
@@ -281,8 +314,9 @@ export default function DemoShowcase() {
                 return (
                   <div
                     key={item.id}
+                    data-inactive-card={!isActive && isVisible ? 'true' : undefined}
                     onClick={() => {
-                      if (!hasDraggedRef.current && !isActive && isVisible) {
+                      if (!isActive && isVisible) {
                         setActiveIndex(idx);
                       }
                     }}
@@ -291,7 +325,7 @@ export default function DemoShowcase() {
                       opacity,
                       zIndex,
                     }}
-                    className={`absolute w-full h-[400px] sm:h-[460px] lg:h-[500px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 bg-white flex flex-col will-change-transform ${blurClass} ${
+                    className={`absolute w-full h-[380px] sm:h-[430px] lg:h-[460px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 bg-white flex flex-col will-change-transform ${blurClass} ${
                       isDragging
                         ? 'transition-none'
                         : 'transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'
@@ -299,11 +333,21 @@ export default function DemoShowcase() {
                       isActive
                         ? 'shadow-[0_25px_50px_-12px_rgba(15,23,42,0.22)]'
                         : isVisible
-                        ? 'shadow-md hover:opacity-75 hover:blur-none cursor-pointer'
+                        ? 'shadow-md hover:opacity-80 hover:blur-[2px] cursor-pointer'
                         : 'pointer-events-none'
                     }`}
                   >
-                    {/* Browser Window Top Bar (Bisa di-drag untuk geser slide) */}
+                    {/* Overlay penangkap klik khusus kartu belakang */}
+                    {!isActive && isVisible && (
+                      <div
+                        data-inactive-card="true"
+                        onClick={() => setActiveIndex(idx)}
+                        className="absolute inset-0 z-30 cursor-pointer"
+                        aria-label={`Tampilkan ${item.title}`}
+                      />
+                    )}
+
+                    {/* Browser Window Top Bar */}
                     <div
                       className={`h-9 sm:h-10 px-3.5 bg-slate-900 text-slate-300 flex items-center justify-between gap-2 shrink-0 border-b border-slate-800 ${
                         total > 1 ? 'cursor-grab active:cursor-grabbing' : ''
@@ -315,7 +359,6 @@ export default function DemoShowcase() {
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                       </div>
 
-                      {/* Address Bar */}
                       <div className="flex-1 max-w-xs mx-2 px-2.5 py-0.5 rounded-md bg-slate-800/90 text-[10px] sm:text-[11px] font-mono text-slate-400 truncate text-center flex items-center justify-center gap-1.5">
                         {total > 1 && (
                           <GripHorizontal className="w-3.5 h-3.5 text-slate-500 shrink-0" />
@@ -323,7 +366,6 @@ export default function DemoShowcase() {
                         <span className="truncate">{item.metaInfo}</span>
                       </div>
 
-                      {/* Controls: Reload Iframe & Open New Tab */}
                       <div className="flex items-center gap-1">
                         {isActive && item.liveEmbedUrl && (
                           <button
@@ -348,7 +390,7 @@ export default function DemoShowcase() {
                       </div>
                     </div>
 
-                    {/* Area Konten Utama: Live Iframe (jika aktif & web) atau Gambar Cover */}
+                    {/* Area Konten Utama */}
                     <div className="relative flex-1 w-full bg-slate-100 overflow-hidden">
                       {isActive && item.liveEmbedUrl ? (
                         <iframe
